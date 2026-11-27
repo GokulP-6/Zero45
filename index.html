@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>45-Day Smoke-Free Protocol</title>
+    <!-- Embedded App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090d16'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Ctext x='64' y='74' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%2310b981' text-anchor='middle'%3E45%E2%86%920%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090d16'/%3E%3Ctext x='64' y='74' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%2310b981' text-anchor='middle'%3E45%E2%86%920%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS for sleek responsive mobile-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overscroll-behavior-y: none;
+        }
+        .glass-card {
+            background: rgba(23, 32, 51, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .tab-active {
+            background-color: #10b981;
+            color: #064e3b;
+            font-weight: 700;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+        .animate-breathe {
+            animation: breathe 6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 glass-card border-b border-slate-800/80 px-4 py-3">
+        <div class="max-w-xl mx-auto flex items-center justify-between">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <h1 id="headerAppTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-white">45-Day Quit Protocol</h1>
+                </div>
+                <p id="headerDateRange" class="text-[11px] sm:text-xs text-slate-400 font-medium">Nov 28, 2026 &rarr; Jan 11, 2027</p>
+            </div>
+            <div class="text-right flex items-center gap-2">
+                <span id="headerPartyCountBadge" class="hidden px-2 py-1 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                    +0d Party
+                </span>
+                <span id="headerPhaseBadge" class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    Phase 1
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+        <!-- Hero Stats Strip -->
+        <section class="grid grid-cols-3 gap-2.5">
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">To Zero Day</p>
+                <p id="statDaysLeft" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">45d</p>
+                <p id="statZeroDateSub" class="text-[10px] text-emerald-400 font-medium mt-0.5">Jan 11, 2027</p>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Avoided</p>
+                <p id="statAvoided" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+                <p class="text-[10px] text-slate-400 font-medium mt-0.5">vs. baseline</p>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Clean Streak</p>
+                <p id="statStreak" class="text-xl sm:text-2xl font-extrabold text-teal-300 mt-0.5">0d</p>
+                <p class="text-[10px] text-slate-400 font-medium mt-0.5">within cap</p>
+            </div>
+        </section>
+
+        <!-- View Navigation Tabs (Mobile-Friendly Pill Bar) -->
+        <nav class="glass-card p-1.5 rounded-2xl grid grid-cols-3 gap-1 text-xs sm:text-sm font-semibold text-slate-300">
+            <button type="button" onclick="switchTab('logger')" id="tab-logger" class="tab-active py-2.5 px-2 rounded-xl transition-all">
+                Today / Log
+            </button>
+            <button type="button" onclick="switchTab('roadmap')" id="tab-roadmap" class="py-2.5 px-2 rounded-xl hover:bg-slate-800/60 transition-all">
+                Plan &amp; Graph
+            </button>
+            <button type="button" onclick="switchTab('tools')" id="tab-tools" class="py-2.5 px-2 rounded-xl hover:bg-slate-800/60 transition-all">
+                Timer &amp; Custom
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: DAILY LOGGER & CHART ==================== -->
+        <div id="view-logger" class="space-y-5">
+
+            <!-- Active Day Card -->
+            <section id="loggerCard" class="glass-card rounded-3xl p-5 border-2 border-emerald-500/30 shadow-xl transition-colors duration-300">
+
+                <!-- Day Selector Header -->
+                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                    <button type="button" onclick="changeSelectedStep(-1)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-slate-200 transition" aria-label="Previous Day">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+
+                    <div class="text-center flex-1">
+                        <div class="flex items-center justify-center gap-2">
+                            <span id="logDayNumber" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Day 1 of 45</span>
+                            <span id="logDayTypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">WEEKEND</span>
+                        </div>
+                        <h2 id="logDateText" class="text-lg sm:text-xl font-bold text-white mt-0.5">Saturday, Nov 28, 2026</h2>
+                        <p id="logPhaseTitle" class="text-xs text-slate-400 font-medium mt-0.5">Phase 1: Lock the Floor</p>
+                    </div>
+
+                    <button type="button" onclick="changeSelectedStep(1)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-slate-200 transition" aria-label="Next Day">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Party Zone Toggle Bar (Clean, no extra subtext) -->
+                <div id="partyZoneBar" class="mt-3.5 bg-slate-900/90 rounded-2xl p-3 border border-slate-800 flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-2.5">
+                        <div id="partyIconBox" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <p id="partyZoneTitle" class="text-xs font-bold text-slate-200">Party Zone</p>
+                    </div>
+                    <button id="partyZoneBtn" onclick="togglePartyZone()" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition shrink-0">
+                        Activate
+                    </button>
+                </div>
+
+                <!-- Target & Allowed Slot Banner -->
+                <div class="mt-3 bg-slate-900/90 rounded-2xl p-3.5 border border-slate-800 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Allowed Transition Slot</p>
+                        <p id="logAllowedSlot" class="text-xs sm:text-sm font-semibold text-slate-100 mt-0.5">1 Afternoon/Evening Only (Zero AM/PM)</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Hard Cap</p>
+                        <p id="logHardCap" class="text-xl font-extrabold text-emerald-400">1</p>
+                    </div>
+                </div>
+
+                <!-- Big Mobile Touch Counter -->
+                <div class="my-6 flex flex-col items-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">Cigarettes Smoked</p>
+                    <div class="flex items-center gap-6">
+                        <button type="button" onclick="adjustCount(-1)" class="w-16 h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-90 flex items-center justify-center text-3xl font-bold text-slate-200 border border-slate-700 shadow-lg transition select-none">
+                            &minus;
+                        </button>
+
+                        <div id="countCircle" class="w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-emerald-500 bg-emerald-500/10 transition-all duration-300">
+                            <span id="logCountDisplay" class="text-4xl font-extrabold text-white">0</span>
+                            <span id="logCapSubtext" class="text-[11px] font-semibold text-emerald-400">of 1 max</span>
+                        </div>
+
+                        <button type="button" onclick="adjustCount(1)" class="w-16 h-16 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-90 flex items-center justify-center text-3xl font-bold text-slate-950 shadow-lg shadow-emerald-950/50 transition select-none">
+                            +
+                        </button>
+                    </div>
+                    <p id="statusFeedbackText" class="text-xs font-semibold text-emerald-400 mt-3 text-center">
+                        On track — zero morning or night smokes.
+                    </p>
+                </div>
+
+                <!-- Quick Trigger / Context Tags -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Transition / Context Used (Tap to toggle)
+                    </label>
+                    <div id="triggerPillsContainer" class="flex flex-wrap gap-2">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Daily Observation Note -->
+                <div class="mt-4 space-y-1.5">
+                    <label for="dayNoteInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Quick Observation (Boredom vs. Transition?)
+                    </label>
+                    <input type="text" id="dayNoteInput" oninput="saveDayNote(this.value)" placeholder="e.g., Skipped post-lunch with cold water; felt easy..."
+                        class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                </div>
+
+                <!-- Complete Day Button -->
+                <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+                    <button type="button" id="markCompleteBtn" onclick="toggleDayComplete()" class="w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-98 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-950/40">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span id="markCompleteLabel">Lock In Day 1 Log</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Live Trajectory Chart Card -->
+            <section class="glass-card rounded-3xl p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 id="chartTitleText" class="text-sm font-bold text-white">45-Day Taper Trajectory</h3>
+                        <p class="text-[11px] text-slate-400">Hard Ceiling vs. Your Logged Count</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-medium">
+                        <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-0.5 bg-slate-400 inline-block"></span> Ceiling</span>
+                        <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Actual</span>
+                        <span class="flex items-center gap-1 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400/50 inline-block"></span> Party</span>
+                    </div>
+                </div>
+                <div class="relative w-full h-48 sm:h-56">
+                    <canvas id="taperChart" class="w-full h-full block"></canvas>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==================== TAB 2: PLAN & GRAPH ==================== -->
+        <div id="view-roadmap" class="hidden space-y-4">
+            <!-- Trajectory Chart also visible directly on Plan & Graph tab -->
+            <section class="glass-card rounded-3xl p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 id="roadmapChartTitle" class="text-sm font-bold text-white">45-Day Taper Trajectory</h3>
+                        <p class="text-[11px] text-slate-400">Hard Ceiling vs. Your Logged Count</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-medium">
+                        <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-0.5 bg-slate-400 inline-block"></span> Ceiling</span>
+                        <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Actual</span>
+                        <span class="flex items-center gap-1 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400/50 inline-block"></span> Party</span>
+                    </div>
+                </div>
+                <div class="relative w-full h-48 sm:h-56">
+                    <canvas id="roadmapChart" class="w-full h-full block"></canvas>
+                </div>
+            </section>
+
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <h2 id="roadmapHeadingTitle" class="text-sm font-bold text-white">Complete 45-Day Blueprint</h2>
+                    <p class="text-xs text-slate-400">Tap any date below to edit, log, or mark Party Zone.</p>
+                </div>
+                <span id="roadmapProgressText" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400">0 / 45 Logged</span>
+            </div>
+
+            <div id="phasesAccordionContainer" class="space-y-3">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: TIMER, CUSTOM PLAN & RULES ==================== -->
+        <div id="view-tools" class="hidden space-y-5">
+
+            <!-- 5-Minute / 10-Minute Transition Urge Timer -->
+            <section class="glass-card rounded-3xl p-5 text-center border border-teal-500/30">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-teal-500/15 text-teal-300 mb-2">
+                    Office Break / Transition Swap
+                </span>
+                <h2 class="text-lg font-extrabold text-white">Ride Out the Transition Urge</h2>
+                <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                    Your urges are screen-break cues, not physical withdrawal. Step away from your desk, drink cold water, and let this timer run out.
+                </p>
+
+                <div class="my-6 flex justify-center">
+                    <div id="timerRing" class="w-44 h-44 rounded-full border-4 border-teal-400/80 bg-teal-500/10 flex flex-col items-center justify-center shadow-lg">
+                        <span id="timerDisplay" class="text-4xl font-extrabold tracking-tight text-white font-mono">05:00</span>
+                        <span id="timerPrompt" class="text-[11px] font-semibold text-teal-300 mt-1 px-3">Ready when urge hits</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-2.5 mb-3">
+                    <button type="button" onclick="startUrgeTimer(300)" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition active:scale-95">
+                        Start 5 Min Walk
+                    </button>
+                    <button type="button" onclick="startUrgeTimer(600)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-slate-700 transition active:scale-95">
+                        10 Min Reset
+                    </button>
+                    <button type="button" onclick="resetUrgeTimer()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 font-semibold text-xs sm:text-sm border border-slate-800 transition">
+                        Stop
+                    </button>
+                </div>
+            </section>
+
+            <!-- Custom Plan & Party Zone Settings -->
+            <section class="glass-card rounded-3xl p-5 space-y-3.5 border border-emerald-500/20">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-400">Custom Plan &amp; Start Settings</h3>
+                    <span class="text-[11px] text-slate-400">Auto-recalculates</span>
+                </div>
+                <p class="text-xs text-slate-400">Customize your start date, active duration, or initial daily caps anytime.</p>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label for="cfgStartDate" class="block text-[11px] font-semibold text-slate-300 mb-1">Start Date (Day 1)</label>
+                        <input type="date" id="cfgStartDate" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="cfgTotalDays" class="block text-[11px] font-semibold text-slate-300 mb-1">Active Plan Days</label>
+                        <input type="number" id="cfgTotalDays" min="14" max="120" value="45" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="cfgWdCap" class="block text-[11px] font-semibold text-slate-300 mb-1">Start Weekday Cap</label>
+                        <input type="number" id="cfgWdCap" min="1" max="20" value="3" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="cfgWkndCap" class="block text-[11px] font-semibold text-slate-300 mb-1">Start Weekend Cap</label>
+                        <input type="number" id="cfgWkndCap" min="0" max="20" value="1" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <button type="button" onclick="applyCustomPlanSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition active:scale-98">
+                    Apply Custom Plan &amp; Recalculate
+                </button>
+
+                <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                    <p id="partySummaryText" class="text-[11px] text-sky-300 font-medium">Party Zone days active: 0</p>
+                    <button type="button" onclick="clearAllPartyZones()" class="text-[11px] font-bold text-slate-400 hover:text-white underline">
+                        Clear Party Days
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3 Non-Negotiable Rules -->
+            <section class="glass-card rounded-3xl p-5 space-y-3.5">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-400">Your 3 Non-Negotiable Rules</h3>
+
+                <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="text-xs sm:text-sm font-bold text-white">1. Permanent Ban on Morning &amp; Night Smokes</p>
+                    <p class="text-xs text-slate-400 mt-1">Starting Day 1, never smoke upon waking or late at night. Only post-lunch and evening transition slots exist.</p>
+                </div>
+
+                <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="text-xs sm:text-sm font-bold text-white">2. Never "Bank" Unused Cigarettes</p>
+                    <p class="text-xs text-slate-400 mt-1">If your weekday cap is 2 and you smoke 1, the unused cigarette expires at midnight. Never carry allowance forward.</p>
+                </div>
+
+                <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                    <p class="text-xs sm:text-sm font-bold text-white">3. Use Party Zone Intentionally</p>
+                    <p class="text-xs text-slate-400 mt-1">When traveling or celebrating, activate Party Zone for that date so your taper pauses cleanly and resumes the next day without guilt.</p>
+                </div>
+            </section>
+
+            <!-- Data Backup & Management -->
+            <section class="glass-card rounded-3xl p-5 space-y-3">
+                <h3 class="text-sm font-bold text-white">Device Storage &amp; Backup</h3>
+                <p class="text-xs text-slate-400">All logs save automatically to your browser on this device. Export a backup anytime.</p>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                    <button type="button" onclick="exportDataCSV()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-400 border border-slate-700 transition">
+                        Download CSV Log
+                    </button>
+                    <button type="button" onclick="confirmResetModal()" class="py-2.5 px-4 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 text-xs font-bold text-rose-300 border border-rose-800/50 transition">
+                        Reset All Data
+                    </button>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Custom Modal for Reset Confirmation -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border border-slate-700 text-center space-y-4">
+            <h3 class="text-lg font-extrabold text-white">Reset Smoke-Free Tracker?</h3>
+            <p class="text-xs text-slate-300">This will clear all your logged counts, trigger tags, Party Zone dates, and notes on this device. This cannot be undone.</p>
+            <div class="flex gap-3 pt-2">
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs">Cancel</button>
+                <button type="button" onclick="executeReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs shadow-2xl transition-opacity">
+        Saved!
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'quit_protocol_custom_v5';
+
+        const DEFAULT_CONFIG = {
+            startDate: '2026-11-28',
+            totalDays: 45,
+            wdCap: 3,
+            wkndCap: 1
+        };
+
+        const TRIGGER_OPTIONS = [
+            'Post-Lunch',
+            'Evening Break',
+            'Office Stress',
+            'Screen / Boredom',
+            'After Work',
+            'Party / Social'
+        ];
+
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const fullDayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        let appState = {
+            config: { ...DEFAULT_CONFIG },
+            selectedStepIdx: 0,
+            logsByDate: {},
+            partyDates: []
+        };
+
+        function parseIsoLocal(isoStr) {
+            const parts = String(isoStr || DEFAULT_CONFIG.startDate).split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) {
+                return new Date(2026, 10, 28, 12, 0, 0);
+            }
+            return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+        }
+
+        function toIsoDate(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getActivePlanRules(dayNum, totalDays, isWeekend, dow, wdCap, wkndCap) {
+            const ratio = dayNum / totalDays;
+
+            if (totalDays === 45) {
+                if (dayNum <= 10) {
+                    const target = isWeekend ? wkndCap : Math.max(1, wdCap - 1);
+                    const cap = isWeekend ? wkndCap : wdCap;
+                    return {
+                        phaseId: 1,
+                        phaseName: 'Phase 1: Lock the Floor',
+                        cap,
+                        target,
+                        slotRule: isWeekend
+                            ? `Max ${cap} afternoon/evening only (Zero AM/PM)`
+                            : `Target ${target} (Hard cap ${cap}): Post-lunch & Evening only`
+                    };
+                } else if (dayNum <= 20) {
+                    const cap = isWeekend ? wkndCap : Math.max(1, Math.min(2, wdCap));
+                    return {
+                        phaseId: 2,
+                        phaseName: 'Phase 2: Hard Cap 2',
+                        cap,
+                        target: cap,
+                        slotRule: isWeekend
+                            ? `Max ${cap} afternoon/evening only`
+                            : `Hard Cap ${cap}: Post-lunch + Evening (4h gap)`
+                    };
+                } else if (dayNum <= 30) {
+                    const cap = isWeekend ? 0 : 1;
+                    return {
+                        phaseId: 3,
+                        phaseName: 'Phase 3: Single Anchor',
+                        cap,
+                        target: cap,
+                        slotRule: isWeekend
+                            ? 'ZERO SMOKE WEEKEND (0 allowed)'
+                            : 'Cut post-lunch! 1 Evening transition smoke only'
+                    };
+                } else if (dayNum <= 38) {
+                    const isAllowedAltDay = (dow === 1 || dow === 3 || dow === 5);
+                    const cap = isAllowedAltDay ? 1 : 0;
+                    return {
+                        phaseId: 4,
+                        phaseName: 'Phase 4: Alternate Days',
+                        cap,
+                        target: cap,
+                        slotRule: isAllowedAltDay
+                            ? 'Alternate-day slot: 1 Evening smoke max'
+                            : 'ZERO SMOKE DAY (Decompress without nicotine)'
+                    };
+                } else if (dayNum <= 44) {
+                    const cap = (dayNum === 41) ? 1 : 0;
+                    return {
+                        phaseId: 5,
+                        phaseName: 'Phase 5: Final Detach',
+                        cap,
+                        target: cap,
+                        slotRule: (dayNum === 41)
+                            ? 'Final single test smoke (Max 1 in 6 days)'
+                            : 'ZERO SMOKE DRY RUN (0 allowed)'
+                    };
+                } else {
+                    return {
+                        phaseId: 6,
+                        phaseName: 'Zero Day: Smoke-Free',
+                        cap: 0,
+                        target: 0,
+                        slotRule: 'PERMANENT ZERO — Protocol Complete!'
+                    };
+                }
+            }
+
+            if (dayNum === totalDays) {
+                return {
+                    phaseId: 6,
+                    phaseName: 'Zero Day: Smoke-Free',
+                    cap: 0,
+                    target: 0,
+                    slotRule: 'PERMANENT ZERO — Protocol Complete!'
+                };
+            } else if (ratio <= 0.22) {
+                const cap = isWeekend ? wkndCap : wdCap;
+                const target = isWeekend ? wkndCap : Math.max(1, wdCap - 1);
+                return {
+                    phaseId: 1,
+                    phaseName: 'Phase 1: Lock the Floor',
+                    cap,
+                    target,
+                    slotRule: isWeekend ? `Max ${cap} afternoon/evening only` : `Target ${target} (Hard cap ${cap}): Post-lunch & Evening`
+                };
+            } else if (ratio <= 0.45) {
+                const cap = isWeekend ? wkndCap : Math.max(1, Math.ceil(wdCap * 0.67));
+                return {
+                    phaseId: 2,
+                    phaseName: 'Phase 2: Stabilize Windows',
+                    cap,
+                    target: cap,
+                    slotRule: isWeekend ? `Max ${cap} afternoon/evening only` : `Hard Cap ${cap}: Transition slots only`
+                };
+            } else if (ratio <= 0.68) {
+                const cap = isWeekend ? 0 : 1;
+                return {
+                    phaseId: 3,
+                    phaseName: 'Phase 3: Single Anchor',
+                    cap,
+                    target: cap,
+                    slotRule: isWeekend ? 'ZERO SMOKE WEEKEND (0 allowed)' : '1 Evening transition smoke only'
+                };
+            } else if (ratio <= 0.86) {
+                const isAllowedAltDay = (dow === 1 || dow === 3 || dow === 5);
+                const cap = isAllowedAltDay ? 1 : 0;
+                return {
+                    phaseId: 4,
+                    phaseName: 'Phase 4: Alternate Days',
+                    cap,
+                    target: cap,
+                    slotRule: isAllowedAltDay ? 'Alternate-day slot: 1 Evening smoke max' : 'ZERO SMOKE DAY'
+                };
+            } else {
+                const allowTest = (dayNum === totalDays - 3);
+                const cap = allowTest ? 1 : 0;
+                return {
+                    phaseId: 5,
+                    phaseName: 'Phase 5: Final Detach',
+                    cap,
+                    target: cap,
+                    slotRule: allowTest ? 'Final single test smoke' : 'ZERO SMOKE DRY RUN (0 allowed)'
+                };
+            }
+        }
+
+        function buildSchedule() {
+            const { startDate, totalDays, wdCap, wkndCap } = appState.config;
+            const start = parseIsoLocal(startDate);
+            const partySet = new Set(appState.partyDates);
+            const schedule = [];
+
+            let activeDayCounter = 0;
+            let calendarOffset = 0;
+
+            while (activeDayCounter < totalDays && calendarOffset < 365) {
+                const d = new Date(start);
+                d.setDate(start.getDate() + calendarOffset);
+
+                const dow = d.getDay();
+                const isWeekend = (dow === 0 || dow === 6);
+                const isoDate = toIsoDate(d);
+                const shortDate = `${monthNames[d.getMonth()]} ${d.getDate()}`;
+                const fullDate = `${fullDayNames[dow]}, ${monthNames[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+                const baseline = isWeekend ? wkndCap : wdCap;
+                const isParty = partySet.has(isoDate);
+
+                if (isParty) {
+                    const refActive = Math.min(totalDays, Math.max(1, activeDayCounter + 1));
+                    const refRules = getActivePlanRules(refActive, totalDays, isWeekend, dow, wdCap, wkndCap);
+                    schedule.push({
+                        stepIdx: schedule.length,
+                        isParty: true,
+                        dayNum: null,
+                        isoDate,
+                        shortDate,
+                        fullDate,
+                        dayShort: dayNames[dow],
+                        isWeekend,
+                        baseline,
+                        phaseId: refRules.phaseId,
+                        phaseName: 'Party Zone',
+                        cap: refRules.cap,
+                        target: refRules.cap,
+                        slotRule: 'Taper paused — Zero Date shifted +1 day'
+                    });
+                } else {
+                    activeDayCounter++;
+                    const rules = getActivePlanRules(activeDayCounter, totalDays, isWeekend, dow, wdCap, wkndCap);
+                    schedule.push({
+                        stepIdx: schedule.length,
+                        isParty: false,
+                        dayNum: activeDayCounter,
+                        isoDate,
+                        shortDate,
+                        fullDate,
+                        dayShort: dayNames[dow],
+                        isWeekend,
+                        baseline,
+                        phaseId: rules.phaseId,
+                        phaseName: rules.phaseName,
+                        cap: rules.cap,
+                        target: rules.target,
+                        slotRule: rules.slotRule
+                    });
+                }
+
+                calendarOffset++;
+            }
+
+            return schedule;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY)
+                    || localStorage.getItem('quit_protocol_custom_v3')
+                    || localStorage.getItem('quit_protocol_custom_v2')
+                    || localStorage.getItem('quit_protocol_45d_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        appState.config = { ...DEFAULT_CONFIG, ...(parsed.config || {}) };
+                        appState.logsByDate = parsed.logsByDate || {};
+                        appState.partyDates = Array.isArray(parsed.partyDates) ? parsed.partyDates : [];
+
+                        if (parsed.logs && Object.keys(appState.logsByDate).length === 0) {
+                            const tempSched = buildSchedule();
+                            Object.entries(parsed.logs).forEach(([dNum, val]) => {
+                                const found = tempSched.find(s => s.dayNum === Number(dNum));
+                                if (found) appState.logsByDate[found.isoDate] = val;
+                            });
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error('Error reading localStorage:', e);
+            }
+
+            const sched = buildSchedule();
+            const now = new Date();
+            const todayIso = toIsoDate(now);
+            const matchedIdx = sched.findIndex(d => d.isoDate === todayIso);
+            if (matchedIdx >= 0) {
+                appState.selectedStepIdx = matchedIdx;
+            } else {
+                const firstOpenIdx = sched.findIndex(d => !appState.logsByDate[d.isoDate]?.completed);
+                appState.selectedStepIdx = firstOpenIdx >= 0 ? firstOpenIdx : 0;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    config: appState.config,
+                    logsByDate: appState.logsByDate,
+                    partyDates: appState.partyDates
+                }));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+        }
+
+        function getLogByIso(isoDate) {
+            if (!appState.logsByDate[isoDate]) {
+                appState.logsByDate[isoDate] = {
+                    count: 0,
+                    triggers: [],
+                    note: '',
+                    completed: false
+                };
+            }
+            return appState.logsByDate[isoDate];
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 1800);
+        }
+
+        function switchTab(tabName) {
+            ['logger', 'roadmap', 'tools'].forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (viewEl) viewEl.classList.add('hidden');
+                if (btn) {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('hover:bg-slate-800/60');
+                }
+            });
+
+            const activeView = document.getElementById(`view-${tabName}`);
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeView) activeView.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('hover:bg-slate-800/60');
+            }
+
+            if (tabName === 'logger') {
+                requestAnimationFrame(() => renderAllCharts());
+            } else if (tabName === 'roadmap') {
+                renderRoadmap();
+                requestAnimationFrame(() => renderAllCharts());
+            } else if (tabName === 'tools') {
+                syncSettingsInputs();
+            }
+        }
+
+        function changeSelectedStep(delta) {
+            const sched = buildSchedule();
+            const next = appState.selectedStepIdx + delta;
+            if (next >= 0 && next < sched.length) {
+                appState.selectedStepIdx = next;
+                renderLogger();
+                renderAllCharts();
+            }
+        }
+
+        function selectSpecificStep(stepIdx) {
+            appState.selectedStepIdx = stepIdx;
+            switchTab('logger');
+            renderLogger();
+            requestAnimationFrame(() => renderAllCharts());
+        }
+
+        function togglePartyZone() {
+            const sched = buildSchedule();
+            const stepInfo = sched[appState.selectedStepIdx];
+            if (!stepInfo) return;
+
+            const currentIso = stepInfo.isoDate;
+            const idx = appState.partyDates.indexOf(currentIso);
+            if (idx > -1) {
+                appState.partyDates.splice(idx, 1);
+                showToast('Party Zone removed');
+            } else {
+                appState.partyDates.push(currentIso);
+                showToast('Party Zone active (+1 day shift)');
+            }
+            saveState();
+
+            // Keep selection locked on the exact same calendar date after shift
+            const updatedSched = buildSchedule();
+            const newIdx = updatedSched.findIndex(s => s.isoDate === currentIso);
+            if (newIdx >= 0) appState.selectedStepIdx = newIdx;
+
+            renderLogger();
+            updateGlobalStats();
+            renderAllCharts();
+            syncSettingsInputs();
+        }
+
+        function clearAllPartyZones() {
+            const sched = buildSchedule();
+            const currentIso = sched[appState.selectedStepIdx]?.isoDate;
+            appState.partyDates = [];
+            saveState();
+
+            const updatedSched = buildSchedule();
+            const newIdx = currentIso ? updatedSched.findIndex(s => s.isoDate === currentIso) : 0;
+            appState.selectedStepIdx = newIdx >= 0 ? newIdx : 0;
+
+            renderLogger();
+            updateGlobalStats();
+            renderRoadmap();
+            renderAllCharts();
+            syncSettingsInputs();
+            showToast('All Party Zone days cleared');
+        }
+
+        function adjustCount(delta) {
+            const sched = buildSchedule();
+            const stepInfo = sched[appState.selectedStepIdx];
+            if (!stepInfo) return;
+            const log = getLogByIso(stepInfo.isoDate);
+            log.count = Math.max(0, Math.min(25, log.count + delta));
+            saveState();
+            renderLogger();
+            updateGlobalStats();
+            renderAllCharts();
+        }
+
+        function toggleTrigger(triggerName) {
+            const sched = buildSchedule();
+            const stepInfo = sched[appState.selectedStepIdx];
+            if (!stepInfo) return;
+            const log = getLogByIso(stepInfo.isoDate);
+            const idx = log.triggers.indexOf(triggerName);
+            if (idx > -1) {
+                log.triggers.splice(idx, 1);
+            } else {
+                log.triggers.push(triggerName);
+            }
+            saveState();
+            renderLogger();
+        }
+
+        function saveDayNote(text) {
+            const sched = buildSchedule();
+            const stepInfo = sched[appState.selectedStepIdx];
+            if (!stepInfo) return;
+            const log = getLogByIso(stepInfo.isoDate);
+            log.note = text;
+            saveState();
+        }
+
+        function toggleDayComplete() {
+            const sched = buildSchedule();
+            const stepInfo = sched[appState.selectedStepIdx];
+            if (!stepInfo) return;
+            const log = getLogByIso(stepInfo.isoDate);
+            log.completed = !log.completed;
+            saveState();
+            renderLogger();
+            updateGlobalStats();
+            renderAllCharts();
+            const label = stepInfo.isParty ? stepInfo.shortDate : `Day ${stepInfo.dayNum}`;
+            showToast(log.completed ? `${label} locked in!` : `${label} unlocked`);
+        }
+
+        function renderLogger() {
+            const sched = buildSchedule();
+            if (sched.length === 0) return;
+            if (appState.selectedStepIdx >= sched.length) appState.selectedStepIdx = sched.length - 1;
+            if (appState.selectedStepIdx < 0) appState.selectedStepIdx = 0;
+
+            const stepInfo = sched[appState.selectedStepIdx];
+            const log = getLogByIso(stepInfo.isoDate);
+            const totalActive = appState.config.totalDays;
+
+            const firstStep = sched[0];
+            const lastStep = sched[sched.length - 1];
+            document.getElementById('headerAppTitle').textContent = `${totalActive}-Day Quit Protocol`;
+            document.getElementById('headerDateRange').textContent = `${firstStep.shortDate}, ${parseIsoLocal(firstStep.isoDate).getFullYear()} → ${lastStep.shortDate}, ${parseIsoLocal(lastStep.isoDate).getFullYear()}`;
+            document.getElementById('statZeroDateSub').textContent = `${lastStep.shortDate}, ${parseIsoLocal(lastStep.isoDate).getFullYear()}`;
+
+            const partyCount = appState.partyDates.length;
+            const partyHeaderBadge = document.getElementById('headerPartyCountBadge');
+            if (partyCount > 0) {
+                partyHeaderBadge.textContent = `+${partyCount}d Party`;
+                partyHeaderBadge.classList.remove('hidden');
+            } else {
+                partyHeaderBadge.classList.add('hidden');
+            }
+
+            const phaseBadge = document.getElementById('headerPhaseBadge');
+            if (stepInfo.isParty) {
+                phaseBadge.textContent = 'PARTY ZONE';
+                phaseBadge.className = 'inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40';
+            } else {
+                phaseBadge.textContent = `Phase ${stepInfo.phaseId <= 5 ? stepInfo.phaseId : 'ZERO'}`;
+                phaseBadge.className = 'inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            }
+
+            const dayNumEl = document.getElementById('logDayNumber');
+            if (stepInfo.isParty) {
+                dayNumEl.textContent = 'PARTY ZONE';
+                dayNumEl.className = 'text-xs font-extrabold uppercase tracking-wider text-sky-400';
+            } else {
+                dayNumEl.textContent = `Day ${stepInfo.dayNum} of ${totalActive}`;
+                dayNumEl.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-400';
+            }
+
+            document.getElementById('logDateText').textContent = stepInfo.fullDate;
+            document.getElementById('logPhaseTitle').textContent = stepInfo.phaseName;
+            document.getElementById('logAllowedSlot').textContent = stepInfo.slotRule;
+            document.getElementById('logHardCap').textContent = stepInfo.cap;
+            document.getElementById('logHardCap').className = stepInfo.isParty
+                ? 'text-xl font-extrabold text-sky-400'
+                : 'text-xl font-extrabold text-emerald-400';
+
+            // Party Zone Bar styling
+            const pzBar = document.getElementById('partyZoneBar');
+            const pzIcon = document.getElementById('partyIconBox');
+            const pzTitle = document.getElementById('partyZoneTitle');
+            const pzBtn = document.getElementById('partyZoneBtn');
+
+            if (stepInfo.isParty) {
+                pzBar.className = 'mt-3.5 bg-sky-950/50 rounded-2xl p-3 border border-sky-500/40 flex items-center justify-between gap-3 transition-colors';
+                pzIcon.className = 'w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0';
+                pzTitle.textContent = 'Party Zone Active';
+                pzTitle.className = 'text-xs font-bold text-sky-300';
+                pzBtn.textContent = 'End Party Zone';
+                pzBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-400 text-slate-950 hover:bg-sky-300 transition shrink-0';
+            } else {
+                pzBar.className = 'mt-3.5 bg-slate-900/90 rounded-2xl p-3 border border-slate-800 flex items-center justify-between gap-3 transition-colors';
+                pzIcon.className = 'w-8 h-8 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center shrink-0';
+                pzTitle.textContent = 'Party Zone';
+                pzTitle.className = 'text-xs font-bold text-slate-200';
+                pzBtn.textContent = 'Activate';
+                pzBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition shrink-0';
+            }
+
+            const typeBadge = document.getElementById('logDayTypeBadge');
+            if (stepInfo.isParty) {
+                typeBadge.textContent = 'PARTY';
+                typeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300';
+            } else if (stepInfo.isWeekend) {
+                typeBadge.textContent = 'WEEKEND';
+                typeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300';
+            } else {
+                typeBadge.textContent = 'WEEKDAY';
+                typeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300';
+            }
+
+            // Count Circle Styling
+            const countDisplay = document.getElementById('logCountDisplay');
+            const capSubtext = document.getElementById('logCapSubtext');
+            const countCircle = document.getElementById('countCircle');
+            const feedback = document.getElementById('statusFeedbackText');
+            const loggerCard = document.getElementById('loggerCard');
+
+            countDisplay.textContent = log.count;
+            capSubtext.textContent = stepInfo.isParty ? `ref cap ${stepInfo.cap}` : `of ${stepInfo.cap} max`;
+
+            if (stepInfo.isParty) {
+                countCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-sky-400 bg-sky-500/15 transition-all duration-300';
+                capSubtext.className = 'text-[11px] font-bold text-sky-300';
+                loggerCard.className = 'glass-card rounded-3xl p-5 border-2 border-sky-500/40 shadow-xl transition-colors duration-300';
+                feedback.className = 'text-xs font-semibold text-sky-300 mt-3 text-center';
+                feedback.textContent = 'Party Zone active — log honestly and resume your taper tomorrow.';
+            } else if (log.count > stepInfo.cap) {
+                countCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-rose-500 bg-rose-500/15 transition-all duration-300';
+                capSubtext.className = 'text-[11px] font-bold text-rose-400';
+                loggerCard.className = 'glass-card rounded-3xl p-5 border-2 border-rose-500/40 shadow-xl transition-colors duration-300';
+                feedback.className = 'text-xs font-semibold text-rose-400 mt-3 text-center';
+                feedback.textContent = `Over cap by ${log.count - stepInfo.cap}. Do not reset—return to cap tomorrow.`;
+            } else if (log.count === stepInfo.cap && stepInfo.cap > 0) {
+                countCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-amber-400 bg-amber-500/15 transition-all duration-300';
+                capSubtext.className = 'text-[11px] font-bold text-amber-300';
+                loggerCard.className = 'glass-card rounded-3xl p-5 border-2 border-amber-400/35 shadow-xl transition-colors duration-300';
+                feedback.className = 'text-xs font-semibold text-amber-300 mt-3 text-center';
+                feedback.textContent = 'Ceiling reached for today. Close the pack until tomorrow.';
+            } else {
+                countCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-emerald-500 bg-emerald-500/10 transition-all duration-300';
+                capSubtext.className = 'text-[11px] font-bold text-emerald-400';
+                loggerCard.className = 'glass-card rounded-3xl p-5 border-2 border-emerald-500/30 shadow-xl transition-colors duration-300';
+                feedback.className = 'text-xs font-semibold text-emerald-400 mt-3 text-center';
+                feedback.textContent = log.count === 0
+                    ? 'Clean zero so far — zero morning or night smokes.'
+                    : `Within cap (${stepInfo.cap - log.count} remaining max).`;
+            }
+
+            // Render Trigger Pills
+            const pillsContainer = document.getElementById('triggerPillsContainer');
+            pillsContainer.innerHTML = '';
+            TRIGGER_OPTIONS.forEach(t => {
+                const active = log.triggers.includes(t);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => toggleTrigger(t);
+                btn.className = active
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 border border-emerald-400 transition'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-700/80 hover:border-slate-500 transition';
+                btn.textContent = t;
+                pillsContainer.appendChild(btn);
+            });
+
+            // Note input
+            document.getElementById('dayNoteInput').value = log.note || '';
+
+            // Complete Button
+            const completeBtn = document.getElementById('markCompleteBtn');
+            const completeLabel = document.getElementById('markCompleteLabel');
+            const dayTag = stepInfo.isParty ? stepInfo.shortDate : `Day ${stepInfo.dayNum}`;
+            if (log.completed) {
+                completeBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-98 bg-slate-800 text-emerald-400 border border-emerald-500/40';
+                completeLabel.textContent = `${dayTag} Logged ✓ (Tap to Edit)`;
+            } else {
+                completeBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-98 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-950/40';
+                completeLabel.textContent = `Lock In ${dayTag} Log`;
+            }
+        }
+
+        function updateGlobalStats() {
+            const sched = buildSchedule();
+            const totalActive = appState.config.totalDays;
+            let avoided = 0;
+            let streak = 0;
+            let completedActiveCount = 0;
+
+            sched.forEach(step => {
+                const log = appState.logsByDate[step.isoDate];
+                if (log && (log.completed || log.count > 0 || log.note || log.triggers.length > 0)) {
+                    if (!step.isParty && log.completed) completedActiveCount++;
+                    const diff = step.baseline - log.count;
+                    if (diff > 0) avoided += diff;
+                }
+            });
+
+            sched.forEach(step => {
+                const log = appState.logsByDate[step.isoDate];
+                if (!step.isParty && log && log.completed) {
+                    if (log.count <= step.cap) {
+                        streak++;
+                    } else {
+                        streak = 0;
+                    }
+                }
+            });
+
+            const daysRemaining = Math.max(0, totalActive - completedActiveCount);
+            document.getElementById('statDaysLeft').textContent = `${daysRemaining}d`;
+            document.getElementById('statAvoided').textContent = avoided;
+            document.getElementById('statStreak').textContent = `${streak}d`;
+            document.getElementById('roadmapProgressText').textContent = `${completedActiveCount} / ${totalActive} Logged`;
+            document.getElementById('chartTitleText').textContent = `${totalActive}-Day Taper Trajectory`;
+            document.getElementById('roadmapChartTitle').textContent = `${totalActive}-Day Taper Trajectory`;
+            document.getElementById('roadmapHeadingTitle').textContent = `Complete ${totalActive}-Day Blueprint`;
+        }
+
+        function renderRoadmap() {
+            const sched = buildSchedule();
+            const container = document.getElementById('phasesAccordionContainer');
+            container.innerHTML = '';
+
+            const phaseMeta = [
+                { id: 1, title: 'Phase 1: Lock the Floor', rule: 'Zero AM/Night smokes | Post-lunch & Evening only' },
+                { id: 2, title: 'Phase 2: Hard Cap 2', rule: 'Stabilize transition slots only' },
+                { id: 3, title: 'Phase 3: Single Anchor', rule: 'Evening anchor only | Zero weekends' },
+                { id: 4, title: 'Phase 4: Alternate Days', rule: 'Mon/Wed/Fri max 1 | Tue/Thu/Wknd ZERO' },
+                { id: 5, title: 'Phase 5: Final Detach', rule: 'Final dry run before Zero Day' },
+                { id: 6, title: 'Zero Day: Smoke-Free', rule: 'Permanent 0 — Complete Cessation' }
+            ];
+
+            phaseMeta.forEach(p => {
+                const phaseSteps = sched.filter(d => d.phaseId === p.id);
+                if (phaseSteps.length === 0) return;
+
+                const first = phaseSteps[0];
+                const last = phaseSteps[phaseSteps.length - 1];
+                const rangeText = first.shortDate === last.shortDate
+                    ? first.shortDate
+                    : `${first.shortDate} – ${last.shortDate}`;
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl overflow-hidden border border-slate-800';
+
+                const header = document.createElement('div');
+                header.className = 'p-4 bg-slate-900/70 border-b border-slate-800/80';
+                header.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-white">${p.title}</h3>
+                        <span class="text-[11px] font-semibold text-emerald-400">${rangeText}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">${p.rule}</p>
+                `;
+                card.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'divide-y divide-slate-800/60';
+
+                phaseSteps.forEach(d => {
+                    const log = appState.logsByDate[d.isoDate];
+                    const isLogged = log && log.completed;
+                    const count = log ? log.count : 0;
+
+                    let statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-medium">Cap: ${d.cap}</span>`;
+                    if (d.isParty) {
+                        statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-bold">PARTY (${count})</span>`;
+                    } else if (isLogged) {
+                        if (count <= d.cap) {
+                            statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">✓ ${count}/${d.cap}</span>`;
+                        } else {
+                            statusBadge = `<span class="text-[11px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-bold">! ${count}/${d.cap}</span>`;
+                        }
+                    }
+
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.onclick = () => selectSpecificStep(d.stepIdx);
+                    row.className = `w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/50 transition ${d.isParty ? 'bg-sky-950/20' : ''}`;
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg ${d.isParty ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-300'} flex items-center justify-center text-xs font-extrabold ${d.stepIdx === appState.selectedStepIdx ? 'ring-1 ring-emerald-400' : ''}">
+                                ${d.isParty ? 'P' : d.dayNum}
+                            </span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-100">${d.shortDate} <span class="text-slate-400 font-normal">(${d.dayShort})</span></p>
+                                <p class="text-[11px] ${d.isParty ? 'text-sky-300' : 'text-slate-400'} truncate max-w-[190px] sm:max-w-xs">${log && log.note ? log.note : d.slotRule}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${statusBadge}
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+
+                card.appendChild(list);
+                container.appendChild(card);
+            });
+        }
+
+        function renderAllCharts() {
+            renderChartOnCanvas('taperChart');
+            renderChartOnCanvas('roadmapChart');
+        }
+
+        function renderChartOnCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const sched = buildSchedule();
+            if (sched.length === 0) return;
+
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const w = rect.width;
+            const h = rect.height;
+            const padLeft = 28;
+            const padRight = 14;
+            const padTop = 14;
+            const padBottom = 24;
+            const plotW = w - padLeft - padRight;
+            const plotH = h - padTop - padBottom;
+
+            ctx.clearRect(0, 0, w, h);
+
+            let maxLogged = 0;
+            sched.forEach(d => {
+                const l = appState.logsByDate[d.isoDate];
+                if (l && l.count > maxLogged) maxLogged = l.count;
+            });
+
+            const maxCap = Math.max(3, appState.config.wdCap, appState.config.wkndCap, maxLogged);
+            const maxY = maxCap + 0.5;
+            const totalSteps = sched.length;
+
+            function getX(idx) {
+                return padLeft + (idx / Math.max(1, totalSteps - 1)) * plotW;
+            }
+            function getY(val) {
+                return padTop + plotH - (val / maxY) * plotH;
+            }
+
+            // Party Zone vertical highlight bands
+            const bandW = Math.max(5, plotW / Math.max(1, totalSteps));
+            sched.forEach((d, idx) => {
+                if (d.isParty) {
+                    const x = getX(idx);
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
+                    ctx.fillRect(x - bandW / 2, padTop, bandW, plotH);
+                }
+            });
+
+            // Horizontal Gridlines
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.font = '600 10px Inter, sans-serif';
+            ctx.fillStyle = '#94a3b8';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            const yStep = maxCap <= 6 ? 1 : Math.ceil(maxCap / 5);
+            for (let val = 0; val <= maxCap; val += yStep) {
+                const y = getY(val);
+                ctx.beginPath();
+                ctx.moveTo(padLeft, y);
+                ctx.lineTo(w - padRight, y);
+                ctx.stroke();
+                ctx.fillText(val.toString(), padLeft - 8, y);
+            }
+
+            // X-Axis Labels
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            const tickIndices = [
+                0,
+                Math.floor((totalSteps - 1) * 0.25),
+                Math.floor((totalSteps - 1) * 0.5),
+                Math.floor((totalSteps - 1) * 0.75),
+                totalSteps - 1
+            ];
+            [...new Set(tickIndices)].forEach(idx => {
+                const step = sched[idx];
+                if (step) {
+                    ctx.fillText(step.shortDate, getX(idx), h - padBottom + 6);
+                }
+            });
+
+            // Target/Ceiling Step Line
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 3]);
+            sched.forEach((d, idx) => {
+                const x = getX(idx);
+                const y = getY(d.target);
+                if (idx === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    const prevY = getY(sched[idx - 1].target);
+                    ctx.lineTo(x, prevY);
+                    ctx.lineTo(x, y);
+                }
+            });
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Actual Logged Line & Points
+            const loggedPoints = [];
+            sched.forEach((d, idx) => {
+                const log = appState.logsByDate[d.isoDate];
+                if (log && (log.completed || log.count > 0 || idx === appState.selectedStepIdx)) {
+                    loggedPoints.push({
+                        x: getX(idx),
+                        y: getY(Math.min(maxY, log.count)),
+                        stepIdx: idx,
+                        count: log.count,
+                        cap: d.cap,
+                        isParty: d.isParty
+                    });
+                }
+            });
+
+            if (loggedPoints.length > 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2.5;
+                loggedPoints.forEach((pt, idx) => {
+                    if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                });
+                ctx.stroke();
+            }
+
+            loggedPoints.forEach(pt => {
+                ctx.beginPath();
+                const isSelected = pt.stepIdx === appState.selectedStepIdx;
+                ctx.arc(pt.x, pt.y, isSelected ? 5 : 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = pt.isParty ? '#38bdf8' : (pt.count > pt.cap ? '#f43f5e' : '#10b981');
+                ctx.fill();
+                if (isSelected) {
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+            });
+        }
+
+        function syncSettingsInputs() {
+            document.getElementById('cfgStartDate').value = appState.config.startDate;
+            document.getElementById('cfgTotalDays').value = appState.config.totalDays;
+            document.getElementById('cfgWdCap').value = appState.config.wdCap;
+            document.getElementById('cfgWkndCap').value = appState.config.wkndCap;
+
+            const count = appState.partyDates.length;
+            const summary = document.getElementById('partySummaryText');
+            if (count === 0) {
+                summary.textContent = 'Party Zone days active: 0';
+            } else {
+                const sorted = [...appState.partyDates].sort();
+                summary.textContent = `Party Zone (${count}d): ` +
+                    sorted.map(iso => {
+                        const d = parseIsoLocal(iso);
+                        return `${monthNames[d.getMonth()]} ${d.getDate()}`;
+                    }).join(', ');
+            }
+        }
+
+        function applyCustomPlanSettings() {
+            const startDate = document.getElementById('cfgStartDate').value || DEFAULT_CONFIG.startDate;
+            const totalDays = Math.min(120, Math.max(14, parseInt(document.getElementById('cfgTotalDays').value, 10) || 45));
+            const wdCap = Math.min(20, Math.max(1, parseInt(document.getElementById('cfgWdCap').value, 10) || 3));
+            const wkndCap = Math.min(20, Math.max(0, parseInt(document.getElementById('cfgWkndCap').value, 10) || 1));
+
+            appState.config = { startDate, totalDays, wdCap, wkndCap };
+            appState.selectedStepIdx = 0;
+            saveState();
+            renderLogger();
+            updateGlobalStats();
+            renderRoadmap();
+            renderAllCharts();
+            syncSettingsInputs();
+            showToast('Custom plan updated!');
+        }
+
+        let urgeTimerInterval = null;
+        let urgeSecondsLeft = 300;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(urgeSecondsLeft / 60);
+            const secs = urgeSecondsLeft % 60;
+            document.getElementById('timerDisplay').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function startUrgeTimer(seconds) {
+            clearInterval(urgeTimerInterval);
+            urgeSecondsLeft = seconds;
+            updateTimerDisplay();
+
+            const ring = document.getElementById('timerRing');
+            const prompt = document.getElementById('timerPrompt');
+            ring.classList.add('animate-breathe');
+            prompt.textContent = 'Drink cold water & walk away from screen...';
+
+            urgeTimerInterval = setInterval(() => {
+                urgeSecondsLeft--;
+                updateTimerDisplay();
+
+                if (urgeSecondsLeft <= 0) {
+                    clearInterval(urgeTimerInterval);
+                    ring.classList.remove('animate-breathe');
+                    prompt.textContent = 'Urge wave passed! Transition complete.';
+                    showToast('Transition Reset Complete!');
+                }
+            }, 1000);
+        }
+
+        function resetUrgeTimer() {
+            clearInterval(urgeTimerInterval);
+            urgeSecondsLeft = 300;
+            updateTimerDisplay();
+            document.getElementById('timerRing').classList.remove('animate-breathe');
+            document.getElementById('timerPrompt').textContent = 'Ready when urge hits';
+        }
+
+        function exportDataCSV() {
+            const sched = buildSchedule();
+            const rows = [
+                'Step,Day_Number,Date,Weekday,Party_Zone,Phase,Hard_Cap,Smoked_Count,Completed,Triggers,Observation_Note'
+            ];
+            sched.forEach((d, idx) => {
+                const log = appState.logsByDate[d.isoDate] || { count: 0, triggers: [], note: '', completed: false };
+                const cleanTriggers = `"${(log.triggers || []).join('; ')}"`;
+                const cleanNote = `"${(log.note || '').replace(/"/g, '""')}"`;
+                rows.push(`${idx + 1},${d.isParty ? 'PAUSED' : d.dayNum},${d.isoDate},${d.dayShort},${d.isParty ? 'Yes' : 'No'},"${d.phaseName}",${d.cap},${log.count},${log.completed ? 'Yes' : 'No'},${cleanTriggers},${cleanNote}`);
+            });
+
+            const csv = rows.join('\n') + '\n';
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'smoke_free_protocol_log.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('CSV Backup Downloaded');
+        }
+
+        function confirmResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function executeReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState.logsByDate = {};
+            appState.partyDates = [];
+            appState.selectedStepIdx = 0;
+            closeResetModal();
+            renderLogger();
+            updateGlobalStats();
+            renderRoadmap();
+            renderAllCharts();
+            syncSettingsInputs();
+            showToast('All data cleared');
+        }
+
+        window.addEventListener('resize', renderAllCharts);
+        document.addEventListener('DOMContentLoaded', function () {
+            loadState();
+            renderLogger();
+            updateGlobalStats();
+            renderRoadmap();
+            syncSettingsInputs();
+            requestAnimationFrame(() => renderAllCharts());
+        });
+    </script>
+</body>
+</html>
